@@ -66,7 +66,7 @@ REVIEWER_PRESETS: list[PresetPrompt] = [
         category="Readiness",
         project_id="pulse-ai",
         prompt="Check what's missing before submitting PulseAI, including open tasks and freeze deadlines.",
-        budgets=BudgetConfig(max_steps=6, max_tokens=4000, max_tool_calls=8),
+        budgets=BudgetConfig(max_steps=6, max_tokens=8000, max_tool_calls=8),
     ),
     PresetPrompt(
         id="setup-steps",
@@ -74,7 +74,7 @@ REVIEWER_PRESETS: list[PresetPrompt] = [
         category="Docs",
         project_id="pulse-ai",
         prompt="Summarize setup steps from the project docs and free-tier deployment options.",
-        budgets=BudgetConfig(max_steps=6, max_tokens=4000, max_tool_calls=8),
+        budgets=BudgetConfig(max_steps=6, max_tokens=8000, max_tool_calls=8),
     ),
     PresetPrompt(
         id="deadlines",
@@ -82,7 +82,7 @@ REVIEWER_PRESETS: list[PresetPrompt] = [
         category="Timeline",
         project_id="pulse-ai",
         prompt="What are our upcoming hackathon deadlines, pending tasks, and code freeze rules?",
-        budgets=BudgetConfig(max_steps=6, max_tokens=4000, max_tool_calls=8),
+        budgets=BudgetConfig(max_steps=6, max_tokens=8000, max_tool_calls=8),
     ),
     PresetPrompt(
         id="compare-teams",
@@ -90,7 +90,7 @@ REVIEWER_PRESETS: list[PresetPrompt] = [
         category="Audit",
         project_id="greenroute",
         prompt="Compare submission readiness across pulse-ai, greenroute, and campus-copilot.",
-        budgets=BudgetConfig(max_steps=6, max_tokens=4000, max_tool_calls=8),
+        budgets=BudgetConfig(max_steps=6, max_tokens=8000, max_tool_calls=8),
     ),
     PresetPrompt(
         id="step-budget-test",
