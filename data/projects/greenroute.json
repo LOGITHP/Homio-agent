@@ -1,0 +1,56 @@
+{
+  "project_id": "greenroute",
+  "name": "GreenRoute — Campus Micro-Mobility Optimizer",
+  "track": "Climate & Civic Tech",
+  "team_members": [
+    {"name": "Liam Chen", "role": "Routing Engine", "github": "@liamc"},
+    {"name": "Aria Okafor", "role": "API & Docker", "github": "@ariao"}
+  ],
+  "repo_url": "https://github.com/hacksprint-2026/greenroute",
+  "live_demo_url": "https://greenroute.onrender.com",
+  "demo_video_url": "https://youtu.be/greenroute-demo-2026",
+  "artifacts": {
+    "public_repo": true,
+    "readme_present": true,
+    "readme_has_setup_and_team": true,
+    "env_example_present": true,
+    "license_present": true,
+    "license_type": "Apache-2.0",
+    "architecture_diagram_present": true,
+    "demo_video_present": true,
+    "live_url_or_docker_verified": true,
+    "smoke_tests_passing": true
+  },
+  "checklist": [
+    {
+      "id": "CHK-201",
+      "title": "Publish public GitHub repo with Apache-2.0 license",
+      "category": "submission",
+      "status": "done",
+      "priority": "high",
+      "owner": "Aria Okafor",
+      "due_at": "2026-12-06T12:00:00Z",
+      "notes": "Verified public clone without auth."
+    },
+    {
+      "id": "CHK-202",
+      "title": "Upload 3-minute demo video and add link to README",
+      "category": "submission",
+      "status": "done",
+      "priority": "critical",
+      "owner": "Liam Chen",
+      "due_at": "2026-12-06T17:00:00Z",
+      "notes": "2m 48s unlisted YouTube video attached."
+    },
+    {
+      "id": "CHK-203",
+      "title": "Run pytest suite and Render free-tier deploy check",
+      "category": "deployment",
+      "status": "done",
+      "priority": "high",
+      "owner": "Aria Okafor",
+      "due_at": "2026-12-06T18:00:00Z",
+      "notes": "All 14 smoke tests green."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "hackathon_name": "HackSprint 2026",
+  "default_reference_time": "2026-12-06T14:00:00Z",
+  "milestones": [
+    {
+      "id": "team-lock",
+      "title": "Team Roster Lock",
+      "category": "registration",
+      "due_at": "2026-12-06T10:00:00Z",
+      "hard_cutoff": true,
+      "description": "All 1-4 team members must be registered on the portal."
+    },
+    {
+      "id": "mentor-checkin",
+      "title": "Midpoint Architecture Check-in",
+      "category": "checkpoint",
+      "due_at": "2026-12-06T16:30:00Z",
+      "hard_cutoff": false,
+      "description": "10-minute architecture review with track mentors."
+    },
+    {
+      "id": "code-freeze",
+      "title": "Git Repository Code Freeze",
+      "category": "submission",
+      "due_at": "2026-12-06T20:00:00Z",
+      "hard_cutoff": true,
+      "description": "Final commit pushed to main branch; commits after freeze are ignored."
+    },
+    {
+      "id": "portal-cutoff",
+      "title": "Devpost / Portal Submission Cutoff",
+      "category": "submission",
+      "due_at": "2026-12-06T20:30:00Z",
+      "hard_cutoff": true,
+      "description": "Upload 3-min demo video, README, architecture diagram, and live URL."
+    },
+    {
+      "id": "live-expo",
+      "title": "Live Judging Expo & Demos",
+      "category": "judging",
+      "due_at": "2026-12-07T09:00:00Z",
+      "hard_cutoff": false,
+      "description": "4-minute live demo + 2-minute Q&A per team."
+    }
+  ]
+}

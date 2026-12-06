@@ -1,0 +1,66 @@
+{
+  "project_id": "campus-copilot",
+  "name": "CampusCopilot — Study Group & Lab Scheduler",
+  "track": "Campus Life & Education",
+  "team_members": [
+    {"name": "Noah Kim", "role": "Fullstack", "github": "@noahk"},
+    {"name": "Elena Novak", "role": "Docs & QA", "github": "@elenan"}
+  ],
+  "repo_url": "https://github.com/hacksprint-2026/campus-copilot",
+  "live_demo_url": "",
+  "demo_video_url": "",
+  "artifacts": {
+    "public_repo": true,
+    "readme_present": true,
+    "readme_has_setup_and_team": false,
+    "env_example_present": false,
+    "license_present": false,
+    "license_type": "",
+    "architecture_diagram_present": false,
+    "demo_video_present": false,
+    "live_url_or_docker_verified": false,
+    "smoke_tests_passing": false
+  },
+  "checklist": [
+    {
+      "id": "CHK-301",
+      "title": "Add MIT LICENSE file to repository root",
+      "category": "submission",
+      "status": "pending",
+      "priority": "critical",
+      "owner": "Elena Novak",
+      "due_at": "2026-12-06T18:00:00Z",
+      "notes": "Required by Open-Source Policy."
+    },
+    {
+      "id": "CHK-302",
+      "title": "Fix failing auth middleware smoke tests",
+      "category": "technical",
+      "status": "blocked",
+      "priority": "critical",
+      "owner": "Noah Kim",
+      "due_at": "2026-12-06T16:00:00Z",
+      "notes": "2 tests failing due to missing SQLite test fixture."
+    },
+    {
+      "id": "CHK-303",
+      "title": "Create architecture diagram and complete README setup section",
+      "category": "submission",
+      "status": "pending",
+      "priority": "high",
+      "owner": "Elena Novak",
+      "due_at": "2026-12-06T19:00:00Z",
+      "notes": "README currently lacks team roster and env vars."
+    },
+    {
+      "id": "CHK-304",
+      "title": "Deploy container to Render or record local Docker run",
+      "category": "deployment",
+      "status": "pending",
+      "priority": "high",
+      "owner": "Noah Kim",
+      "due_at": "2026-12-06T19:30:00Z",
+      "notes": "No live demo URL configured yet."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Local Demo Video & Media Assets (never push to GitHub)
+demo_video/
+*.mp4
+*.webm
+*.mov
+*.avi
+*.wav
+*.mp3
+*.srt
+*.vtt
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

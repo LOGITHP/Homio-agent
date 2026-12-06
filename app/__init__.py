@@ -1,0 +1,1 @@
+"""Bounded Hackathon Assistant package."""

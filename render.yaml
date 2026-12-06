@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: homio-agent
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: MCP_TRANSPORT
+        value: stdio
+      - key: DEFAULT_MAX_STEPS
+        value: "6"
+      - key: DEFAULT_MAX_TOKENS
+        value: "4000"
+      - key: DEFAULT_MAX_TOOL_CALLS
+        value: "8"
+      - key: LLM_API_KEY
+        sync: false

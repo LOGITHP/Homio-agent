@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homio Agent — Bounded Hackathon Assistant</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">HA</span>
+        <div>
+          <h1 class="brand-title">Homio Agent</h1>
+          <p class="brand-sub">Bounded Hackathon Assistant · Deterministic MCP Server · Citation-Backed Answers</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="status-pills" aria-live="polite">
+          <span class="pill pill-neutral" id="engine-pill">Engine: Loading…</span>
+          <span class="pill pill-ok" id="mcp-pill">MCP: Checking…</span>
+        </div>
+        <nav class="tab-nav" aria-label="Primary views">
+          <button type="button" class="tab-btn active" data-tab="workbench" aria-pressed="true">
+            Agent Workbench
+          </button>
+          <button type="button" class="tab-btn" data-tab="explorer" aria-pressed="false">
+            MCP &amp; KB Explorer
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: WORKBENCH -->
+    <section id="tab-workbench" class="tab-panel active">
+      <div class="workbench-grid">
+        <!-- Left Column: Prompt + Answer + Citations -->
+        <div class="col-main">
+          <section class="card" aria-labelledby="prompt-heading">
+            <div class="card-header">
+              <h2 id="prompt-heading">1. Reviewer Prompt &amp; Execution Bounds</h2>
+              <div class="project-select-wrap">
+                <label for="project-select">Project:</label>
+                <select id="project-select" name="project_id"></select>
+              </div>
+            </div>
+
+            <div class="presets-wrap">
+              <span class="presets-label">Quick Demo Prompts:</span>
+              <div id="presets-list" class="presets-list" role="group" aria-label="Sample prompts"></div>
+            </div>
+
+            <form id="agent-form" class="prompt-form">
+              <label for="prompt-input" class="sr-only">Enter your prompt</label>
+              <textarea
+                id="prompt-input"
+                rows="3"
+                placeholder="Ask about missing submission items, setup steps, deadlines, or hackathon rules..."
+                required
+              ></textarea>
+
+              <div class="budgets-grid">
+                <div class="budget-field">
+                  <label for="max-steps">Max Steps</label>
+                  <input id="max-steps" type="number" min="1" max="20" value="6" />
+                </div>
+                <div class="budget-field">
+                  <label for="max-tokens">Max Tokens</label>
+                  <input id="max-tokens" type="number" min="200" max="32000" step="100" value="4000" />
+                </div>
+                <div class="budget-field">
+                  <label for="max-tools">Max Tool Calls</label>
+                  <input id="max-tools" type="number" min="1" max="25" value="8" />
+                </div>
+                <div class="budget-field">
+                  <label for="timeout-sec">Timeout (s)</label>
+                  <input id="timeout-sec" type="number" min="1" max="120" value="25" />
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <div class="toggles-row">
+                  <label class="checkbox-label">
+                    <input id="dup-guard" type="checkbox" checked />
+                    <span>Duplicate-call guard</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input id="sim-dup" type="checkbox" />
+                    <span>Simulate duplicate loop</span>
+                  </label>
+                </div>
+                <button type="submit" id="run-btn" class="btn-primary">
+                  Run Bounded Agent
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card" aria-labelledby="answer-heading">
+            <div class="card-header">
+              <h2 id="answer-heading">2. Citation-Backed Response</h2>
+              <span id="run-meta" class="meta-text">Ready to run</span>
+            </div>
+
+            <div id="stop-banner" class="stop-banner hidden" role="status"></div>
+
+            <div id="answer-body" class="answer-body empty-state">
+              Select a quick demo prompt above or type your own question, then click <strong>Run Bounded Agent</strong> to inspect live MCP tool calls, budgets, and citations.
+            </div>
+
+            <div id="citations-section" class="citations-section hidden">
+              <h3>Verified Citations (<span id="citations-count">0</span>)</h3>
+              <div id="citations-list" class="citations-list"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Budget Meters + Live Trace -->
+        <aside class="col-trace">
+          <section class="card" aria-labelledby="budgets-heading">
+            <div class="card-header">
+              <h2 id="budgets-heading">Budget Consumption</h2>
+              <span id="run-id-badge" class="mono-badge">run: —</span>
+            </div>
+
+            <div class="meters">
+              <div class="meter-row">
+                <div class="meter-labels">
+                  <span>Steps</span>
+                  <span id="meter-steps-text" class="mono">0 / 6</span>
+                </div>
+                <div class="meter-track"><div id="meter-steps-bar" class="meter-fill" style="width: 0%"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-labels">
+                  <span>Tokens</span>
+                  <span id="meter-tokens-text" class="mono">0 / 4000</span>
+                </div>
+                <div class="meter-track"><div id="meter-tokens-bar" class="meter-fill" style="width: 0%"></div></div>
+              </div>
+              <div class="meter-row">
+                <div class="meter-labels">
+                  <span>MCP Tool Calls</span>
+                  <span id="meter-tools-text" class="mono">0 / 8</span>
+                </div>
+                <div class="meter-track"><div id="meter-tools-bar" class="meter-fill" style="width: 0%"></div></div>
+              </div>
+              <div class="stats-mini">
+                <div class="stat-box">
+                  <span class="stat-label">Stop Reason</span>
+                  <strong id="stat-stop" class="mono">—</strong>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">Duplicates Blocked</span>
+                  <strong id="stat-dups" class="mono">0</strong>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label">Latency</span>
+                  <strong id="stat-latency" class="mono">—</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card trace-card" aria-labelledby="trace-heading">
+            <div class="card-header">
+              <h2 id="trace-heading">MCP Tool-Call Trace</h2>
+              <span id="trace-count" class="meta-text">0 events</span>
+            </div>
+            <div id="trace-list" class="trace-list empty-state">
+              No trace events yet. Run a prompt to observe every MCP tool invocation, argument payload, latency, and guard decision.
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: MCP & KB EXPLORER -->
+    <section id="tab-explorer" class="tab-panel hidden">
+      <div class="explorer-grid">
+        <section class="card">
+          <div class="card-header">
+            <h2>Registered MCP Tools (Live via stdio)</h2>
+            <button type="button" id="refresh-tools-btn" class="btn-secondary">Refresh</button>
+          </div>
+          <div id="mcp-tools-list" class="stack-list">Loading MCP tool schemas…</div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Knowledge Base &amp; Project Inspector</h2>
+            <select id="kb-doc-select" aria-label="Select documentation file"></select>
+          </div>
+          <div id="kb-doc-viewer" class="doc-viewer">Select a document to inspect its raw markdown content.</div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

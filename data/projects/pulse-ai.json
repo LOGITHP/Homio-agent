@@ -1,0 +1,87 @@
+{
+  "project_id": "pulse-ai",
+  "name": "PulseAI — Campus Clinic Triage Assistant",
+  "track": "Health & Accessibility",
+  "team_members": [
+    {"name": "Maya Lin", "role": "Backend & MCP", "github": "@mayalin"},
+    {"name": "Devon Patel", "role": "Agent Loop & Eval", "github": "@devonp"},
+    {"name": "Sofia Alvarez", "role": "Frontend UI", "github": "@sofiaa"}
+  ],
+  "repo_url": "https://github.com/hacksprint-2026/pulse-ai",
+  "live_demo_url": "https://pulse-ai-demo.onrender.com",
+  "demo_video_url": "",
+  "artifacts": {
+    "public_repo": true,
+    "readme_present": true,
+    "readme_has_setup_and_team": true,
+    "env_example_present": false,
+    "license_present": true,
+    "license_type": "MIT",
+    "architecture_diagram_present": true,
+    "demo_video_present": false,
+    "live_url_or_docker_verified": true,
+    "smoke_tests_passing": true
+  },
+  "checklist": [
+    {
+      "id": "CHK-101",
+      "title": "Verify MCP stdio server responds to list_tools",
+      "category": "technical",
+      "status": "done",
+      "priority": "high",
+      "owner": "Maya Lin",
+      "due_at": "2026-12-06T13:00:00Z",
+      "notes": "Verified 6 read-only tools with Pydantic schemas."
+    },
+    {
+      "id": "CHK-102",
+      "title": "Enforce max_steps and duplicate-call guard in agent loop",
+      "category": "technical",
+      "status": "done",
+      "priority": "high",
+      "owner": "Devon Patel",
+      "due_at": "2026-12-06T15:00:00Z",
+      "notes": "Unit tests passing for step limit and duplicate hash guard."
+    },
+    {
+      "id": "CHK-103",
+      "title": "Add .env.example documenting LLM_API_KEY and PORT",
+      "category": "submission",
+      "status": "pending",
+      "priority": "critical",
+      "owner": "Maya Lin",
+      "due_at": "2026-12-06T18:30:00Z",
+      "notes": "Required by Submission Guide before code freeze."
+    },
+    {
+      "id": "CHK-104",
+      "title": "Record and upload 3-minute end-to-end demo video",
+      "category": "submission",
+      "status": "blocked",
+      "priority": "critical",
+      "owner": "Sofia Alvarez",
+      "due_at": "2026-12-06T19:30:00Z",
+      "notes": "Waiting on final trace panel UI polish before screen recording."
+    },
+    {
+      "id": "CHK-105",
+      "title": "Confirm team roster lock on portal",
+      "category": "admin",
+      "status": "done",
+      "priority": "medium",
+      "owner": "Sofia Alvarez",
+      "due_at": "2026-12-06T10:00:00Z",
+      "notes": "All 3 members confirmed."
+    },
+    {
+      "id": "CHK-106",
+      "title": "Run final Docker build smoke check on port 8000",
+      "category": "deployment",
+      "status": "pending",
+      "priority": "high",
+      "owner": "Devon Patel",
+      "due_at": "2026-12-06T19:00:00Z",
+      "notes": "Need to verify container healthcheck endpoint."
+    }
+  ]
+}
