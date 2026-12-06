@@ -2,10 +2,13 @@
 
 **Homio Agent** is a bounded AI assistant built for students and hackathon teams to inspect project documentation, track task checklists, verify submission deadlines, and validate project readiness through a structured **Model Context Protocol (MCP)** server—with strict step/token/tool-call budgets, duplicate-call loop prevention, structured trace logging, and citation-backed answers.
 
+> **Demo Video (1m 34s with Voiceover & Closed Captions):** [Watch Homio Agent Demo on Google Drive](https://drive.google.com/file/d/1UIQwLqjw8XdrBsz-JkXKdTkL9Czcd7Y7/view?usp=drivesdk)
+
 ---
 
 ## Table of Contents
 
+- [Demo Video](#demo-video)
 - [Project Overview](#project-overview)
 - [Problem Statement](#problem-statement)
 - [Solution](#solution)
@@ -27,6 +30,14 @@
 - [Limitations](#limitations)
 - [Future Enhancements](#future-enhancements)
 - [License](#license)
+
+---
+
+## Demo Video
+
+Watch the end-to-end walkthrough (live Chrome UI, MCP `stdio` tool traces, clickable citations, `max_steps_reached`, and `duplicate_call_guard` with voiceover audio and closed captions):
+
+- **[Watch Homio Agent Demo Video (Google Drive)](https://drive.google.com/file/d/1UIQwLqjw8XdrBsz-JkXKdTkL9Czcd7Y7/view?usp=drivesdk)**
 
 ---
 
@@ -104,38 +115,38 @@ flowchart TD
 sequenceDiagram
     autonumber
     participant UI as Web Workbench UI
-    participant API as FastAPI (/api/agent/run)
-    participant Loop as BoundedAgentRunner
+    participant API as FastAPI Gateway
+    participant Runner as BoundedAgentRunner
     participant Guard as BudgetTracker
     participant MCP as MCPServer (stdio)
 
-    UI->>API: POST /api/agent/run (prompt, project_id, budgets)
-    API->>Loop: run(AgentRunRequest)
-    Loop->>MCP: open_mcp_stdio_session() + list_tools()
-    MCP-->>Loop: 6 MCPToolSpec definitions
+    UI->>API: POST /api/agent/run
+    API->>Runner: run(AgentRunRequest)
+    Runner->>MCP: open_mcp_stdio_session() and list_tools()
+    MCP-->>Runner: 6 MCPToolSpec definitions
 
     loop While within max_steps, max_tokens, timeout_seconds
-        Loop->>Guard: check_before_step()
+        Runner->>Guard: check_before_step()
         alt Budget exceeded
-            Guard-->>Loop: StopReason (max_steps_reached / max_tokens_reached / timeout)
-        else Within step/token bounds
-            Loop->>Loop: planner.next_action(observations, tools)
+            Guard-->>Runner: StopReason (max_steps_reached / max_tokens_reached / timeout)
+        else Within step and token bounds
+            Runner->>Runner: planner.next_action(observations, tools)
             alt Action is tool_call
-                Loop->>Guard: check_before_tool_call(tool_name, args)
+                Runner->>Guard: check_before_tool_call(tool_name, args)
                 alt Duplicate SHA-256 signature or max_tool_calls
-                    Guard-->>Loop: StopReason (duplicate_call_guard / max_tool_calls_reached)
+                    Guard-->>Runner: StopReason (duplicate_call_guard / max_tool_calls_reached)
                 else Allowed
-                    Loop->>MCP: call_tool(tool_name, args)
-                    MCP-->>Loop: Structured JSON + citation_id
-                    Loop->>Loop: extract_citations() + append TraceStep
+                    Runner->>MCP: call_tool(tool_name, args)
+                    MCP-->>Runner: Structured JSON + citation_id
+                    Runner->>Runner: extract_citations() and append TraceStep
                 end
             else Action is final
-                Loop-->>API: AgentRunResult (completed)
+                Runner-->>API: AgentRunResult (completed)
             end
         end
     end
 
-    API-->>UI: JSON (answer, stop_reason, citations, usage, trace)
+    API-->>UI: JSON response (answer, stop_reason, citations, usage, trace)
 ```
 
 ---
